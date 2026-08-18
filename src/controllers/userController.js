@@ -82,8 +82,9 @@ const sendPhoneOTP = async (req, res) => {
         message: "Phone number already registered",
       });
     }
-
+console.log("Phone received:", phone);
     const otp = generateOTP();
+    console.log("Generated OTP:", otp);
     const expiresAt = getOTPExpiry();
 
     await pool.execute(
@@ -104,6 +105,7 @@ const sendPhoneOTP = async (req, res) => {
       success: true,
       message: "OTP sent successfully",
       expiresIn: 300,
+       otp: otp
     });
   } catch (error) {
     console.error("Send OTP Error:", error);
@@ -267,7 +269,7 @@ const loginUser = async (req, res) => {
       value = email;
     } else {
       query =
-        "SELECT * FROM users WHERE mobileNo = ?";
+        "SELECT * FROM users WHERE phone = ?";
       value = phone;
     }
 
